@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elige tu ruta — Movilidad rápida y clara</title>
+  <!-- Tipografía Poppins (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO SUPERIOR (Visible en Tablet y Escritorio >= 768px) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio Elige tu ruta">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </span>
+        <span class="brand-text">Elige tu ruta</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#rutas" class="nav-link">Ver rutas</a>
+        <a href="#transportes" class="nav-link">Transportes</a>
+        <a href="#perfil" class="nav-link">Mi perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="inicio">
+
+    <!-- HERO Y BUSCADOR GRANDE DE RUTAS (Parte superior en móvil y escritorio) -->
+    <section class="hero-search" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-header">
+          <span class="sunlight-pill">Alto contraste • Decisión inmediata</span>
+          <h1 id="hero-title">¿A dónde vas ahora?</h1>
+          <p class="hero-subtitle">Compara tiempos reales y elige el transporte más rápido en segundos.</p>
+        </div>
+
+        <form class="search-card" action="#rutas" method="get">
+          <div class="search-fields">
+            <div class="input-group">
+              <label for="origen">Punto de partida</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                </svg>
+                <input type="text" id="origen" name="origen" value="Ubicación actual (Av. Central)" placeholder="Escribe tu origen" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="destino">Destino</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <input type="text" id="destino" name="destino" placeholder="Ej. Parque Empresarial, Estación Norte..." required>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-large">
+            <span>Buscar rutas ahora</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CUADRO CENTRAL DE ELEGIR TRANSPORTE (Centro de pantalla en móvil / Bloque destacado en web) -->
+    <section id="transportes" class="transport-selector-section" aria-labelledby="transport-title">
+      <div class="container">
+        <div class="transport-box">
+          <div class="section-heading">
+            <h2 id="transport-title">Elige tu transporte</h2>
+            <p>Toca una opción grande para filtrar tu viaje al instante</p>
+          </div>
+
+          <div class="transport-grid" role="group" aria-label="Opciones de transporte">
+            <a href="#rutas" class="transport-option active-choice">
+              <div class="transport-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="4" y="3" width="16" height="16" rx="3"/>
+                  <path d="M4 11h16M8 19v2M16 19v2M8 15h.01M16 15h.01"/>
+                </svg>
+              </div>
+              <span class="transport-name">Metro / Tren</span>
+              <span class="transport-meta">Sin tráfico • 14 min</span>
+            </a>
+
+            <a href="#rutas" class="transport-option">
+              <div class="transport-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 17H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1"/>
+                  <circle cx="7" cy="17" r="2"/>
+                  <circle cx="17" cy="17" r="2"/>
+                  <path d="M2 11h20"/>
+                </svg>
+              </div>
+              <span class="transport-name">Bus Express</span>
+              <span class="transport-meta">Directo • 22 min</span>
+            </a>
+
+            <a href="#rutas" class="transport-option">
+              <div class="transport-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="5.5" cy="17.5" r="3.5"/>
+                  <circle cx="18.5" cy="17.5" r="3.5"/>
+                  <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+                </svg>
+              </div>
+              <span class="transport-name">Bici / Scooter</span>
+              <span class="transport-meta">Ciclovía • 18 min</span>
+            </a>
+
+            <a href="#rutas" class="transport-option">
+              <div class="transport-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                  <circle cx="7" cy="17" r="2"/>
+                  <circle cx="17" cy="17" r="2"/>
+                </svg>
+              </div>
+              <span class="transport-name">Auto / Taxi</span>
+              <span class="transport-meta">Puerta a puerta • 19 min</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: VER RUTAS DISPONIBLES -->
+    <section id="rutas" class="routes-section" aria-labelledby="routes-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="routes-title">Rutas disponibles ahora</h2>
+          <p>Ordenadas por menor tiempo de llegada y claridad de transbordo</p>
+        </div>
+
+        <div class="routes-grid">
+          <!-- Ruta 1 -->
+          <article class="route-card route-recommended">
+            <div class="route-top">
+              <span class="badge-fast">MÁS RÁPIDA</span>
+              <span class="route-time">14 min</span>
+            </div>
+            <h3>Línea 1 Metro + Caminata corta</h3>
+            <p class="route-detail">Sale en <strong>3 min</strong> desde Estación Central • 0 transbordos</p>
+            <div class="route-footer">
+              <span class="route-price">$1.20</span>
+              <a href="#transportes" class="btn-route-select">Elegir esta ruta</a>
+            </div>
+          </article>
+
+          <!-- Ruta 2 -->
+          <article class="route-card">
+            <div class="route-top">
+              <span class="badge-neutral">ECONÓMICA</span>
+              <span class="route-time">22 min</span>
+            </div>
+            <h3>Corredor Azul 301 Express</h3>
+            <p class="route-detail">Sale en <strong>5 min</strong> desde Paradero Norte • Carril exclusivo</p>
+            <div class="route-footer">
+              <span class="route-price">$0.85</span>
+              <a href="#transportes" class="btn-route-select">Elegir esta ruta</a>
+            </div>
+          </article>
+
+          <!-- Ruta 3 -->
+          <article class="route-card">
+            <div class="route-top">
+              <span class="badge-neutral">SIN ESPERAS</span>
+              <span class="route-time">18 min</span>
+            </div>
+            <h3>Ciclovía Av. Libertad + Scooter</h3>
+            <p class="route-detail">3 unidades disponibles a <strong>80 metros</strong> de ti</p>
+            <div class="route-footer">
+              <span class="route-price">$1.90</span>
+              <a href="#transportes" class="btn-route-select">Elegir esta ruta</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: MI PERFIL Y ACCESOS RÁPIDOS -->
+    <section id="perfil" class="profile-section" aria-labelledby="profile-title">
+      <div class="container">
+        <div class="profile-card">
+          <div class="profile-info">
+            <div class="avatar-circle" aria-hidden="true">AM</div>
+            <div>
+              <h2 id="profile-title">Mi perfil • Andrés M.</h2>
+              <p>Preferencia activa: <strong>Rutas rápidas y sin transbordos</strong></p>
+            </div>
+          </div>
+
+          <div class="saved-places">
+            <a href="#inicio" class="place-btn">
+              <strong>Casa</strong>
+              <span>16 min en Metro</span>
+            </a>
+            <a href="#inicio" class="place-btn">
+              <strong>Oficina</strong>
+              <span>14 min en Metro</span>
+            </a>
+            <a href="#inicio" class="place-btn">
+              <strong>Gimnasio</strong>
+              <span>11 min en Bici</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTÓN GRANDE FIJO DE ELEGIR TRANSPORTE (Solo visible en Web / Escritorio >= 1024px) -->
+  <a href="#transportes" class="floating-desktop-cta" aria-label="Ir al selector rápido de transporte">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+    </svg>
+    <span>Elegir transporte</span>
+  </a>
+
+  <!-- BARRA INFERIOR FIJA PARA APP MÓVIL (< 768px): Transporte, Rutas, Mi perfil -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación móvil inferior">
+    <a href="#transportes" class="mobile-tab">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <rect x="4" y="3" width="16" height="16" rx="3"/>
+        <path d="M4 11h16M8 19v2M16 19v2"/>
+      </svg>
+      <span>Transporte</span>
+    </a>
+
+    <a href="#rutas" class="mobile-tab mobile-tab-highlight">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <circle cx="6" cy="19" r="3"/>
+        <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>
+        <circle cx="18" cy="5" r="3"/>
+      </svg>
+      <span>Rutas</span>
+    </a>
+
+    <a href="#perfil" class="mobile-tab">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Mi perfil</span>
+    </a>
+  </nav>
+
+  <!-- PIE DE PÁGINA (Sobre nosotros, Ayuda / Contáctanos) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Elige tu ruta</strong>
+        <p>Diseñada para tomar decisiones de movilidad en segundos bajo cualquier luz.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#sobre-nosotros" class="footer-btn">Sobre nosotros</a>
+        <a href="#ayuda-contacto" class="footer-btn">Ayuda / Contáctanos</a>
+      </div>
+    </div>
+
+    <div class="container footer-extra">
+      <div id="sobre-nosotros" class="footer-info-box">
+        <h3>Sobre nosotros</h3>
+        <p>Somos una plataforma urbana enfocada en simplicidad visual, tiempos verificados y accesibilidad exterior para viajeros diarios.</p>
+      </div>
+      <div id="ayuda-contacto" class="footer-info-box">
+        <h3>Ayuda / Contáctanos</h3>
+        <p>Soporte inmediato 24/7 en <strong>ayuda@eligeturuta.app</strong> o en el módulo de asistencia rápida.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

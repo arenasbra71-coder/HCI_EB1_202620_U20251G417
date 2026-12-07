@@ -1,0 +1,787 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN BASE (Alto contraste para visibilidad al sol)
+   ========================================================================== */
+:root {
+  --color-bg: #FFFFFF;              /* Dominante: Fondo blanco puro */
+  --color-surface: #F4F7F8;         /* Superficie clara de alto contraste */
+  --color-petrol: #0F4C5C;          /* Secundario: Azul petróleo profundo */
+  --color-petrol-dark: #09323D;     /* Azul petróleo oscuro para hover/texto */
+  --color-accent: #FF6B00;          /* Acento: Naranja vibrante legible al sol */
+  --color-accent-hover: #E05D00;    /* Naranja intenso en interacción */
+  --color-text: #0B1F26;            /* Texto oscuro de máxima legibilidad */
+  --color-text-muted: #3D555E;      /* Texto secundario con alto contraste */
+  --color-border: #CBD8DD;          /* Bordes nítidos anti-reflejo */
+  --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 8px 24px rgba(15, 76, 92, 0.08);
+  --shadow-strong: 0 12px 30px rgba(255, 107, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  /* Espacio inferior obligatorio en móvil para no tapar el footer con la barra fija */
+  padding-bottom: 92px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   ENCABEZADO SUPERIOR (En móvil compacto; navegación completa >= 768px)
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-bg);
+  border-bottom: 2px solid var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--color-petrol);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+}
+
+/* Menú de escritorio oculto en móvil (< 768px) */
+.desktop-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   HERO Y BUSCADOR GRANDE DE RUTAS (Parte superior en móvil y escritorio)
+   ========================================================================== */
+.hero-search {
+  padding: 24px 0 20px;
+  background-color: var(--color-bg);
+}
+
+.hero-header {
+  margin-bottom: 20px;
+}
+
+.sunlight-pill {
+  display: inline-block;
+  background-color: #FFF0E5;
+  color: #B84900;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #FFC499;
+  margin-bottom: 10px;
+}
+
+.hero-header h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--color-petrol);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.hero-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.search-card {
+  background-color: var(--color-surface);
+  border: 2.5px solid var(--color-petrol);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.search-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-petrol);
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--color-petrol);
+  pointer-events: none;
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 16px 14px 48px;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.2);
+}
+
+.btn-primary-large {
+  width: 100%;
+  min-height: 62px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-family: var(--font-main);
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-strong);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary-large:hover,
+.btn-primary-large:focus-visible {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   CUADRO CENTRAL DE ELEGIR TRANSPORTE (Centro de pantalla en móvil)
+   ========================================================================== */
+.transport-selector-section {
+  padding: 16px 0 28px;
+}
+
+.transport-box {
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.transport-box .section-heading h2 {
+  color: #FFFFFF;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.transport-box .section-heading p {
+  color: #D6E8ED;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.transport-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.transport-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 124px;
+  padding: 16px 12px;
+  background-color: #FFFFFF;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 3px solid transparent;
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.transport-option:hover,
+.transport-option:focus-visible,
+.transport-option.active-choice {
+  border-color: var(--color-accent);
+  background-color: #FFF9F5;
+  transform: translateY(-2px);
+}
+
+.transport-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: #E6F1F4;
+  color: var(--color-petrol);
+  margin-bottom: 10px;
+}
+
+.transport-option.active-choice .transport-icon {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.transport-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-petrol-dark);
+  line-height: 1.2;
+}
+
+.transport-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   SECCIÓN VER RUTAS DISPONIBLES
+   ========================================================================== */
+.routes-section {
+  padding: 28px 0;
+}
+
+.section-heading h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-petrol);
+  margin-bottom: 4px;
+}
+
+.section-heading p {
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 20px;
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.route-card {
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.route-recommended {
+  border: 3px solid var(--color-accent);
+  background-color: #FFFDFB;
+}
+
+.route-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.badge-fast {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.4px;
+}
+
+.badge-neutral {
+  background-color: #E6F1F4;
+  color: var(--color-petrol);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.route-time {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-petrol);
+}
+
+.route-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.route-detail {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.route-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--color-surface);
+}
+
+.route-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-petrol-dark);
+}
+
+.btn-route-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease;
+}
+
+.route-recommended .btn-route-select {
+  background-color: var(--color-accent);
+}
+
+.btn-route-select:hover,
+.btn-route-select:focus-visible {
+  background-color: var(--color-petrol-dark);
+}
+
+/* ==========================================================================
+   SECCIÓN MI PERFIL Y DESTINOS FRECUENTES
+   ========================================================================== */
+.profile-section {
+  padding: 20px 0 36px;
+}
+
+.profile-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar-circle {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-info h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-petrol);
+}
+
+.profile-info p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.saved-places {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.place-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 12px 18px;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-petrol);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-petrol-dark);
+  transition: background-color 0.2s ease;
+}
+
+.place-btn strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.place-btn span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent-hover);
+}
+
+.place-btn:hover {
+  background-color: #E6F1F4;
+}
+
+/* ==========================================================================
+   BOTÓN GRANDE FIJO DE ELEGIR TRANSPORTE (Oculto en móvil; activo en web)
+   ========================================================================== */
+.floating-desktop-cta {
+  display: none;
+}
+
+/* ==========================================================================
+   BARRA INFERIOR FIJA APP MÓVIL (< 768px): Transporte, Rutas, Mi perfil
+   ========================================================================== */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 78px;
+  background-color: var(--color-bg);
+  border-top: 2.5px solid var(--color-petrol);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 100;
+  box-shadow: 0 -6px 20px rgba(15, 76, 92, 0.12);
+}
+
+.mobile-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--color-petrol);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mobile-tab-highlight {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.mobile-tab:hover,
+.mobile-tab:focus-visible {
+  background-color: #E6F1F4;
+}
+
+.mobile-tab-highlight:hover,
+.mobile-tab-highlight:focus-visible {
+  background-color: var(--color-accent-hover);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA (Sobre nosotros, Ayuda / Contáctanos)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-petrol-dark);
+  color: #FFFFFF;
+  padding: 36px 0 40px;
+}
+
+.footer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-brand strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.footer-brand p {
+  color: #D6E8ED;
+  font-size: 0.95rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 22px;
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+  border: 2px solid #FFFFFF;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-btn:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.footer-extra {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.footer-info-box {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.footer-info-box h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFB380;
+  margin-bottom: 6px;
+}
+
+.footer-info-box p {
+  font-size: 0.92rem;
+  color: #E8F2F5;
+}
+
+/* ==========================================================================
+   PUNTO DE RUPTURA 1: TABLET (>= 768px)
+   - Se oculta la barra inferior móvil y aparece el menú superior web
+   - Grillas de 2 y 4 columnas
+   ========================================================================== */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    color: var(--color-petrol);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    background-color: var(--color-petrol);
+    color: #FFFFFF;
+  }
+
+  .hero-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .search-fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .transport-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .routes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .saved-places {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-extra {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   PUNTO DE RUPTURA 2: ESCRITORIO (>= 1024px)
+   - Buscador horizontal de gran formato
+   - Botón grande fijo de "Elegir transporte" activo en esquina inferior
+   - Grilla de rutas a 3 columnas
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero-search {
+    padding: 44px 0 32px;
+  }
+
+  .hero-header h1 {
+    font-size: 2.85rem;
+  }
+
+  .search-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 18px;
+    padding: 26px;
+  }
+
+  .search-fields {
+    margin-bottom: 0;
+  }
+
+  .btn-primary-large {
+    width: auto;
+    padding: 0 32px;
+    min-height: 58px;
+  }
+
+  .routes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .profile-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .saved-places {
+    min-width: 520px;
+  }
+
+  /* Botón grande fijo de elegir transporte en escritorio */
+  .floating-desktop-cta {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 66px;
+    padding: 16px 28px;
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 800;
+    border: 3px solid #FFFFFF;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 14px 32px rgba(9, 50, 61, 0.32);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .floating-desktop-cta:hover,
+  .floating-desktop-cta:focus-visible {
+    background-color: var(--color-petrol);
+    transform: translateY(-3px) scale(1.02);
+  }
+}
